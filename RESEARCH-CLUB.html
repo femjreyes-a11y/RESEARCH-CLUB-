@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Columban College Research Club</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background-color: #5a2d82;
+      color: #ffd700;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    /* === Navbar === */
+    nav {
+      background-color: #ffd700;
+      padding: 0.5rem;
+      text-align: center;
+      position: relative;
+    }
+    nav a {
+      color: #5a2d82;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #5a2d82;
+      background: none;
+      border: none;
+      position: absolute;
+      top: 8px;
+      right: 15px;
+    }
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      margin: 0.5rem 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #ffd700;
+        padding: 1rem;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    section {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      margin-top: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #5a2d82;
+      border-bottom: 2px solid #ffd700;
+      padding-bottom: 0.5rem;
+    }
+
+    /* === Cards for officers/representatives === */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 2px solid #5a2d82;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #5a2d82;
+    }
+    .card p {
+      margin: 0.3rem 0;
+      color: #333;
+    }
+
+    /* === Activities === */
+    .activities-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .activity-card {
+      background: #fff;
+      border: 2px solid #5a2d82;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .activity-card h3 {
+      margin-top: 0;
+      color: #5a2d82;
+    }
+    .status {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      background: #ffd700;
+      color: #5a2d82;
+    }
+
+    footer {
+      background-color: #5a2d82;
+      color: gold;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Popup */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 9999;
+    }
+    .popup-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .popup-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      animation: popin 0.4s ease;
+    }
+    @keyframes popin {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .popup-box h2 { color: #5a2d82; margin-bottom: 0.5rem; }
+    .popup-box p { margin-bottom: 1.5rem; color: #333; }
+    .popup-box button {
+      background: #5a2d82;
+      color: #ffd700;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .popup-box button:hover {
+      background: #4a226d;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Columban College Research Club</h1>
+  <p>Where Curiosity Meets Excellence</p>
+</header>
+
+<nav>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#officers">Officers</a>
+    <a href="#representatives">Representatives</a>
+    <a href="#activities">Activities</a>
+  </div>
+</nav>
+
+<section id="about">
+  <h2>About the Club</h2>
+  <p>The Columban College Research Club is a student-led organization that empowers learners to explore, discover, and innovate through research. Open to all strands, the club fosters critical thinking, creativity, and collaboration.</p>
+  <h3>Mission</h3>
+  <p>To inspire and support student researchers through collaboration, mentorship, and real-world inquiry-based activities that contribute to school and community development.</p>
+  <h3>Vision</h3>
+  <p>To cultivate a culture of curiosity and academic excellence among future scholars and professionals.</p>
+</section>
+
+<section id="officers">
+  <h2>Executive Officers</h2>
+  <div class="card-container">
+    <div class="card"><h3>President</h3><p>Fem Jhullian C. Reyes (STEM 12 – St. Columban)</p></div>
+    <div class="card"><h3>Internal Vice President</h3><p>Dayne Jarrell G. Dinglasan (STEM 12 – St. Pedro Calungsod)</p></div>
+    <div class="card"><h3>External Vice President</h3><p>Charis Dheyn B. Mojica (ABM 12 – St. James the Greater)</p></div>
+    <div class="card"><h3>Secretary</h3><p>Maria Cecilia Gilera (STEM 12 – St. Lorenzo Ruiz)</p></div>
+    <div class="card"><h3>Assistant Secretary</h3><p>Rhian Daniella L. Rivers (STEM 12 – St. John Paul II)</p></div>
+    <div class="card"><h3>Ethics Officer</h3><p>Janella Maryan F. Negosa (STEM 12 – St. Columban)</p></div>
+    <div class="card"><h3>Public Information Officer</h3><p>Sean Castor S. Papa (TVL-ICT 12 – St. Matthias Apostle)</p></div>
+    <div class="card"><h3>Treasurer</h3><p>Pierre Simon Villanueva (STEM 12 – St. Lorenzo Ruiz)</p></div>
+    <div class="card"><h3>Auditor</h3><p>Aeron Miguel R. Bore (STEM 12 – St. Columban)</p></div>
+    <div class="card"><h3>Budget Officer</h3><p>Gabriel Jake L. De Guzman (ABM 12 – St. James The Greater)</p></div>
+    <div class="card"><h3>Publication Material Officer</h3><p>Queian Lie C. Nuevo (STEM 12 – St. Ignatius of Loyola)</p></div>
+    <div class="card"><h3>Photojournalist</h3><p>Gran Irrik D. Elgincolin (STEM 12 – St. Thomas Aquinas)</p></div>
+  </div>
+</section>
+
+<section id="representatives">
+  <h2>Strand Representatives</h2>
+  <div class="card-container">
+    <div class="card"><h3>ABM</h3><p>Ashley Jade S. Lacanilao</p><p>Empress Moratin</p></div>
+    <div class="card"><h3>HUMSS</h3><p>Chloe Marie M. Millana</p><p>Julia Karylle S. Migano</p></div>
+    <div class="card"><h3>STEM</h3><p>Deseree V. Mendoza</p><p>Roselyn D. Mariano</p></div>
+    <div class="card"><h3>TVL/GAS</h3><p>Hirofumi Hilario</p><p>Querstal Roane Camantigue</p></div>
+  </div>
+</section>
+
+<section id="activities">
+  <h2>Activities</h2>
+  <p>Here are some of our planned and upcoming activities. Stay tuned for more exciting events! 🚀</p>
+  <div class="activities-container">
+    <div class="activity-card"><h3>Research Bootcamp</h3><p>An intensive workshop to enhance research skills and methodologies.</p><span class="status">Upcoming</span></div>
+    <div class="activity-card"><h3>Seminar Series</h3><p>Talks and lectures from experts to inspire student researchers.</p><span class="status">Planned</span></div>
+    <div class="activity-card"><h3>Research Exhibit</h3><p>A showcase of student-led projects and innovative studies.</p><span class="status">Coming Soon</span></div>
+  </div>
+  <p style="margin-top:1.5rem; font-style:italic; color:#555;">More activities will be announced soon. Stay connected!</p>
+</section>
+
+<footer>
+  © 2025 Columban College Research Club. All rights reserved.
+</footer>
+
+<!-- Popup -->
+<div id="welcomePopup" class="popup-overlay">
+  <div class="popup-box">
+    <h2>Welcome to the Research Club 🎉</h2>
+    <p>We’re glad to have you here! Explore the never ending passage of knowledge!</p>
+    <button onclick="closePopup()">Got it</button>
+  </div>
+</div>
+
+<script>
+  // Popup
+  window.onload = function() {
+    setTimeout(() => {
+      document.getElementById("welcomePopup").classList.add("active");
+    }, 500);
+  }
+  function closePopup() {
+    document.getElementById("welcomePopup").classList.remove("active");
+  }
+
+  // Hamburger menu
+  function toggleMenu() {
+    document.querySelector(".nav-links").classList.toggle("active");
+  }
+</script>
+</body>
+</html>
